@@ -79,6 +79,17 @@ var (
 		Name:      "xr_binding",
 		Help:      "1 when an Api has an active binding to a named platform resource.",
 	}, []string{"consumer_kind", "consumer_name", "binding_type", "provider_name"})
+
+	// SBOM metrics
+	imagePackageInfo = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+		Namespace: "platform",
+		Name:      "image_package_info",
+		Help:      "1 for each package in a workload container's image, from Trivy SBOM reports.",
+	}, []string{"namespace", "resource_kind", "resource_name", "container_name", "image_repository", "image_tag", "image_digest", "package", "version", "type"})
+
+	// Package series are most of this exporter's output.
+	// They change only when a workload does, so /metrics/sbom serves them for a slower scrape.
+	sbomRegistry = prometheus.NewRegistry()
 )
 
 func init() {
@@ -95,4 +106,5 @@ func init() {
 		podReadyDuration,
 		xrBinding,
 	)
+	sbomRegistry.MustRegister(imagePackageInfo)
 }

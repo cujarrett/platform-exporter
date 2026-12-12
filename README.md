@@ -1,6 +1,6 @@
 # platform-exporter
 
-Prometheus exporter that watches Crossplane platform XRs, managed resources, and pods, and emits readiness and timing metrics - how long each kind takes to go from created to ready, which Apis are bound to which platform resources, and how long pod init containers take.
+Prometheus exporter that watches Crossplane platform XRs, managed resources, and pods, and emits readiness and timing metrics - how long each kind takes to go from created to ready, which Apis are bound to which platform resources, and how long pod init containers take. It also lists every package in every scanned image, from Trivy's SBOM reports.
 
 ## Metrics
 
@@ -17,6 +17,7 @@ Prometheus exporter that watches Crossplane platform XRs, managed resources, and
 | `platform_pod_init_container_seconds_instance` | Gauge | `init_container`, `namespace`, `pod` | Seconds from pod creation to each init container completing, per pod |
 | `platform_pod_time_to_ready_seconds` | Histogram | `namespace` | Seconds from pod creation to `Ready=True`, aggregated by namespace |
 | `platform_pod_time_to_ready_seconds_instance` | Gauge | `namespace`, `pod` | Seconds from pod creation to `Ready=True`, per pod |
+| `platform_image_package_info` | Gauge | `namespace`, `resource_kind`, `resource_name`, `container_name`, `image_repository`, `image_tag`, `image_digest`, `package`, `version`, `type` | `1` for each package in a workload container's image. Served on `/metrics/sbom`. |
 
 ### Watched resources
 
@@ -39,6 +40,8 @@ Prometheus exporter that watches Crossplane platform XRs, managed resources, and
 | `TemporalNamespace` | `temporal.local.lab/v1alpha1` |
 
 **Pods**: pods labelled `app in (api, spa)` - init container durations and pod ready time
+
+**SBOM reports** (`aquasecurity.github.io/v1alpha1`): one per container of each scanned workload - its image's packages
 
 ### Api binding types
 
@@ -74,6 +77,7 @@ Prometheus exporter that watches Crossplane platform XRs, managed resources, and
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/metrics` | Prometheus metrics |
+| `GET` | `/metrics/sbom` | Package metrics, about 35k series. They change only when a workload does, so they get a slower scrape. |
 | `GET` | `/healthz` | Liveness probe |
 
 ## Deployment

@@ -82,13 +82,14 @@ type watcher struct {
 	startedAt time.Time
 
 	mu                    sync.Mutex
-	xrReadyRecorded       map[string]bool                // kind/namespace/name
-	managedReadyRecorded  map[string]bool                // kind/name
-	initContainerRecorded map[string]bool                // namespace/pod/container
-	podReadyRecorded      map[string]bool                // namespace/pod
-	xrBindings            map[string]map[string]struct{} // consumer name → active "type/provider" keys
-	xrLive                map[string]xrIdentity          // kind/namespace/name → labels, for reconcile-on-reconnect
-	managedLive           map[string]managedIdentity     // kind/name → labels, for reconcile-on-reconnect
+	xrReadyRecorded       map[string]bool                   // kind/namespace/name
+	managedReadyRecorded  map[string]bool                   // kind/name
+	initContainerRecorded map[string]bool                   // namespace/pod/container
+	podReadyRecorded      map[string]bool                   // namespace/pod
+	xrBindings            map[string]map[string]struct{}    // consumer name → active "type/provider" keys
+	xrLive                map[string]xrIdentity             // kind/namespace/name → labels, for reconcile-on-reconnect
+	managedLive           map[string]managedIdentity        // kind/name → labels, for reconcile-on-reconnect
+	sbomLive              map[string]map[pkgSeries]struct{} // namespace/name → the report's package series
 }
 
 func newWatcher(client dynamic.Interface) *watcher {
@@ -102,6 +103,7 @@ func newWatcher(client dynamic.Interface) *watcher {
 		xrBindings:            make(map[string]map[string]struct{}),
 		xrLive:                make(map[string]xrIdentity),
 		managedLive:           make(map[string]managedIdentity),
+		sbomLive:              make(map[string]map[pkgSeries]struct{}),
 	}
 }
 
@@ -113,6 +115,7 @@ func (w *watcher) run(ctx context.Context) {
 		go w.watchManaged(ctx, k)
 	}
 	go w.watchPods(ctx)
+	go w.watchSBOMs(ctx)
 	<-ctx.Done()
 }
 

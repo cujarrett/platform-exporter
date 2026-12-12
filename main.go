@@ -51,12 +51,13 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	// Start one watch goroutine per resource kind (XRs, managed resources, pods).
+	// Start one watch goroutine per resource kind (XRs, managed resources, pods, SBOM reports).
 	w := newWatcher(dynClient)
 	go w.run(ctx)
 
 	mux := http.NewServeMux()
 	mux.Handle("GET /metrics", promhttp.Handler())
+	mux.Handle("GET /metrics/sbom", promhttp.HandlerFor(sbomRegistry, promhttp.HandlerOpts{}))
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})

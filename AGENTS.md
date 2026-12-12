@@ -1,6 +1,6 @@
 # platform-exporter
 
-Go Prometheus exporter that watches Crossplane platform XRs, managed resources, and pods, and emits readiness, timing, and binding metrics. Single binary, no frameworks.
+Go Prometheus exporter that watches Crossplane platform XRs, managed resources, pods and Trivy SBOM reports. It emits readiness, timing, binding and image package metrics. Single binary, no frameworks.
 
 ## Rules
 
@@ -24,6 +24,7 @@ Before telling the user to commit, always run `/security-review`. It reviews the
 - `main.go`: entrypoint, k8s client setup, metrics HTTP server on :8080
 - `watcher.go`: dynamic watch loop per XR and managed resource kind, binding extraction and sync, condition parsing
 - `pod_watcher.go`: pod watch loop for init container durations and pod ready time
+- `sbom_watcher.go`: SBOM report watch loop, one package series per image package
 - `metrics.go`: Prometheus histogram and gauge definitions
 
 ## Watched resources
@@ -33,6 +34,7 @@ The code is the list. Add a kind there and nowhere else.
 - **XRs**: `watchedXRs` in `watcher.go`
 - **Managed resources**: `watchedManaged` in `watcher.go`
 - **Pods**: labelled `app in (api,spa)`, set in `pod_watcher.go`
+- **SBOM reports**: every one, in `sbom_watcher.go`
 
 ## Metrics
 
@@ -40,6 +42,7 @@ The code is the list. Add a kind there and nowhere else.
 
 - Each timing has a histogram by kind or namespace, and an `_instance` gauge per object.
 - `platform_xr_binding` tracks an Api's refs to other platform resources. It clears when the Api is deleted.
+- `platform_image_package_info` is on `/metrics/sbom`, a separate registry with a slower scrape.
 
 ## Conventions
 - No frameworks. Stdlib, client-go and prometheus/client_golang
