@@ -82,8 +82,6 @@ Prometheus exporter that watches Crossplane platform XRs, managed resources, and
 
 ## Deployment
 
-Runs on the homelab cluster as a cluster-scoped service (not an Api - needs a ClusterRole to watch XRs across all namespaces). Manifests live in [`homelab/cluster/platform-exporter/`](https://github.com/cujarrett/homelab/tree/main/cluster/platform-exporter). Image: `ghcr.io/cujarrett/platform-exporter`. ARM64.
+Runs on the homelab cluster as a cluster-scoped service (not an Api - needs a ClusterRole to watch XRs across all namespaces). Manifests live in [`homelab/cluster/platform-exporter/`](https://github.com/cujarrett/homelab/tree/main/cluster/platform-exporter). Image: `ghcr.io/cujarrett/platform-exporter`. amd64.
 
-### Rotating `HOMELAB_APP_KEY`
-
-This repo deploys to `homelab` itself, with a key shared with `secret-mirror-controller` and `temporal-controller`. [GitHub Tokens → Rotating an App key](https://github.com/cujarrett/homelab/blob/main/docs/github-tokens.md#rotating-an-app-key) sets the new one on all of them in one paste.
+Renovate opens a PR in `homelab` for each new image, and it merges once checks pass.
