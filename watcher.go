@@ -62,6 +62,9 @@ var watchedManaged = []managedKind{
 	{"applications.azuread.m.upbound.io", "v1beta1", "federatedidentitycredentials", "EntraFederatedCredential"},
 	{"applications.azuread.m.upbound.io", "v1beta1", "approles", "EntraAppRole"},
 	{"app.azuread.m.upbound.io", "v1beta1", "roleassignments", "EntraRoleAssignment"},
+	// Entra through entra-controller. Every Api and WorkflowSpace uses these.
+	{"entra.local.lab", "v1alpha1", "entraapps", "EntraApp"},
+	{"entra.local.lab", "v1alpha1", "entragrants", "EntraGrant"},
 	{"temporal.local.lab", "v1alpha1", "temporalnamespaces", "TemporalNamespace"},
 }
 
