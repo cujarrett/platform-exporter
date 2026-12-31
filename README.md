@@ -31,6 +31,9 @@ Prometheus exporter that watches Crossplane platform XRs, managed resources, and
 | `ElastiCacheReplicationGroup` | `elasticache.aws.upbound.io/v1beta2` |
 | `ElastiCacheUser` | `elasticache.aws.upbound.io/v1beta1` |
 | `ElastiCacheUserGroup` | `elasticache.aws.upbound.io/v1beta1` |
+| `EntraApp` | `entra.local.lab/v1alpha1` |
+| `EntraAppRole` | `entra.local.lab/v1alpha1` |
+| `EntraGrant` | `entra.local.lab/v1alpha1` |
 | `IAMRole` | `iam.aws.upbound.io/v1beta1` |
 | `NATSConsumer` | `jetstream.nats.io/v1beta2` |
 | `NATSStream` | `jetstream.nats.io/v1beta2` |

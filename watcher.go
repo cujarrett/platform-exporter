@@ -54,16 +54,9 @@ var watchedManaged = []managedKind{
 	{"jetstream.nats.io", "v1beta2", "consumers", "NATSConsumer"},
 	{"rds.aws.m.upbound.io", "v1beta1", "instances", "RDSInstance"},
 	{"s3.aws.m.upbound.io", "v1beta1", "buckets", "S3Bucket"},
-	// Entra. The grant is the one worth watching - it depends on a role replicating
-	// from an app registration to its service principal, so it is red for its first
-	// half-minute by design rather than by fault.
-	{"applications.azuread.m.upbound.io", "v1beta1", "applications", "EntraApplication"},
-	{"serviceprincipals.azuread.m.upbound.io", "v1beta1", "principals", "EntraServicePrincipal"},
-	{"applications.azuread.m.upbound.io", "v1beta1", "federatedidentitycredentials", "EntraFederatedCredential"},
-	{"applications.azuread.m.upbound.io", "v1beta1", "approles", "EntraAppRole"},
-	{"app.azuread.m.upbound.io", "v1beta1", "roleassignments", "EntraRoleAssignment"},
-	// Entra through entra-controller. Every Api and WorkflowSpace uses these.
+	// Every Api with an Entra interface, and every WorkflowSpace, uses these.
 	{"entra.local.lab", "v1alpha1", "entraapps", "EntraApp"},
+	{"entra.local.lab", "v1alpha1", "entraapproles", "EntraAppRole"},
 	{"entra.local.lab", "v1alpha1", "entragrants", "EntraGrant"},
 	{"temporal.local.lab", "v1alpha1", "temporalnamespaces", "TemporalNamespace"},
 }
